@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Blog Saya — Modul 11: Shadow DOM, Slot &amp; Event</title>
+</head>
+<body>
+  <header>
+    <h1>Blog Saya</h1>
+    <salam-pengguna nama="Pengunjung"></salam-pengguna>
+    <nav>
+      <ul class="nav">
+        <li><a href="#Tentang">Tentang</a></li>
+        <li><a href="#Artikel">Artikel</a></li>
+        <li><a href="#Portofolio">Portofolio</a></li>
+        <li><a href="#Komentar">Komentar</a></li>
+      </ul>
+      <div class="nav-aksi">
+        <tombol-tema></tombol-tema>
+        <button id="btn-toggle-aside">Sembunyikan Aside</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="konten-kiri">
+      <div class="profil">
+        <table>
+          <tr>
+            <td><img src="util/cat1.jpeg" alt="foto profil" width="200" height="200"></td>
+            <td><em>Lahir dan besar di Surakarta, tapi sering berpindah-pindah kota sedari dulu</em></td>
+          </tr>
+        </table>
+      </div>
+
+      <section id="Tentang">
+        <h2>Tentang</h2>
+        <article>
+          <h3>Mengenal saya</h3>
+          <p>
+            <b>Ascentiano Evan</b>, dipanggil <b>Evan</b>. Lahir di Surakarta dan biasa
+            berpindah tempat tinggal, mulai dari solo, sukoharjo, batam, karangpandan, dan kalimantan.
+            Berumur 19 tahun dan sedang menduduki bangku kuliah di Sanata Dharma-Informatika.
+            Mempunyai hobi seperti bersepeda, berenang, dan menggambar.
+          </p>
+        </article>
+      </section>
+
+      <section id="Artikel">
+        <h2>Artikel (dari API)</h2>
+        <!-- <daftar-artikel> memuat data API dan menyusun <kartu-artikel> -->
+        <daftar-artikel class="daftar-artikel" id="daftar-artikel" batas="6"></daftar-artikel>
+      </section>
+
+      <section id="Portofolio">
+        <h2>Portofolio</h2>
+        <form id="form-portofolio" novalidate>
+          <input type="text" id="input-judul" placeholder="Nama portofolio">
+          <textarea id="input-isi" rows="2" placeholder="Deskripsi portofolio"></textarea>
+          <p id="error-portofolio" class="error"></p>
+          <button type="submit" id="btn-tambah">Tambah Portofolio</button>
+        </form>
+        <div class="daftar-artikel" id="daftar-portofolio"></div>
+      </section>
+
+      <section id="Komentar">
+        <h2>Komentar</h2>
+        <!-- Indikator loading komentar -->
+        <div id="loading-komentar" class="spinner-wrapper tersembunyi" aria-live="polite">
+          <div class="spinner"></div>
+          <span>Memuat komentar...</span>
+        </div>
+        <p id="error-komentar" class="error tersembunyi"></p>
+        <form id="form-komentar" novalidate>
+          <textarea id="input-komentar" rows="3" placeholder="Tulis komentar (minimal 5 karakter)..."></textarea>
+          <p id="pesan-error" class="error"></p>
+          <button type="submit" id="btn-kirim">Kirim</button>
+          <button type="button" id="btn-batal" class="tersembunyi">Batal</button>
+          <button type="button" id="btn-hapus-semua">Hapus semua komentar lokal</button>
+        </form>
+        <div id="daftar-komentar"></div>
+      </section>
+
+      <section id="aksi-reset">
+        <button id="btn-reset">Reset Semua Data</button>
+      </section>
+    </section>
+
+    <aside>
+      <h3>Tentang Penulis</h3>
+      <p>Nama: <span id="nama-penulis">...</span></p>
+      <p>Email: <span id="email-penulis">...</span></p>
+      <hr style="margin: 15px 0;">
+      <h3>Kemampuan</h3>
+      <pre>
+1. Memahami Python    : 80%
+2. Memahami Java      : 55%
+3. Memahami Html-Css  : 15%
+      </pre>
+      <hr style="margin: 15px 0;">
+      <h4>Kontak</h4>
+      <ul>
+        <li><a href="https://github.com/AscEvan">Github</a></li>
+        <li><a href="mailto:eascentiano@gmail.com">Email</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer style="margin-top: 20px; text-align: center;">
+    <p>&copy; 2026 Blog Saya. Tekan "d" untuk beralih mode gelap.</p>
+  </footer>
+
+  <button id="btn-atas" class="tersembunyi">&uarr; Kembali ke atas</button>
+  <!-- komponen.js SEBELUM script.js agar komponen sudah terdaftar -->
+  <script src="komponen.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

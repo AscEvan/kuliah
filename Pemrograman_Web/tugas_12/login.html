@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — Blog Saya (Modul 12)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="halaman-login">
+  <main class="kotak-login">
+    <h1>Masuk ke Blog</h1>
+    <form id="form-login" novalidate>
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="Username" autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Password" autocomplete="current-password" required>
+
+      <label class="ingat">
+        <input type="checkbox" id="ingat" name="ingat"> Ingat saya
+      </label>
+
+      <button type="submit">Masuk</button>
+      <p id="pesan" class="error" role="alert" aria-live="polite"></p>
+    </form>
+    <p class="petunjuk">Akun uji: <code>emilys</code> / <code>emilyspass</code></p>
+    <p class="petunjuk"><a href="index.html">Lihat blog sebagai pengunjung (tanpa login)</a></p>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    "use strict";
+
+    if (sudahLogin()) location.replace("index.html");
+    if (localStorage.getItem("tema") === "dark") document.body.classList.add("dark-mode");
+
+    const form = document.querySelector("#form-login");
+    const pesan = document.querySelector("#pesan");
+
+    if (new URLSearchParams(location.search).get("sesi") === "habis") {
+      pesan.textContent = "Sesi berakhir, silakan masuk lagi.";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = form.username.value.trim();
+      const password = form.password.value;
+      if (!username || !password) {
+        pesan.textContent = "Username dan password wajib diisi.";
+        return;
+      }
+
+      const tombol = form.querySelector("button[type='submit']");
+      tombol.disabled = true;
+      pesan.textContent = "Memproses...";
+      try {
+        await login(username, password, form.ingat.checked);
+        location.href = "index.html";
+      } catch (err) {
+        pesan.textContent = err instanceof TypeError
+          ? "Tidak dapat terhubung ke server, periksa koneksi internet."
+          : err.message;
+        tombol.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

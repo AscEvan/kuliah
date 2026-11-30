@@ -1,0 +1,357 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --kartu-garis: #333;
+    --kartu-latar: #fff;
+    --kartu-hover: #eef4fb;
+    --kartu-radius: 12px;
+    --kartu-teks: #1f2937;
+    --tombol-latar: #f2f2f2;
+    --tombol-garis: #888;
+    --tombol-teks: #1f2937;
+    --komentar-latar: #fff;
+    --komentar-aksen: #564186;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #c9fcfc;
+}
+
+table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+td, th {
+    padding: 10px;
+    background-color: #fff;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 24px;
+    background-color: #564186;
+    color: white;
+    margin-bottom: 20px;
+}
+
+header nav ul {
+    display: flex;
+    gap: 16px;
+    list-style: none;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-aksi {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Modul 12 — Profil header, sesi, dan login */
+.profil-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+}
+
+.profil-header img {
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+}
+
+.email-profil {
+    font-size: 0.85rem;
+    color: #e0d4fc;
+}
+
+.btn-link {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #888;
+    border-radius: 6px;
+    background: #f2f2f2;
+    color: #1f2937;
+    text-decoration: none;
+    font-weight: normal;
+}
+
+#btn-logout {
+    border-color: #ffcdd2;
+    color: #b71c1c;
+    background: #ffebee;
+}
+
+/* Poin 3: Sembunyikan tombol Hapus artikel & form tambah artikel jika belum login */
+body.belum-login kartu-artikel::part(tombol-hapus),
+body.belum-login #form-artikel {
+    display: none;
+}
+
+.halaman-login .kotak-login {
+    max-width: 420px;
+    margin: 3rem auto;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #333;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#form-login {
+    display: grid;
+    gap: 8px;
+}
+
+#form-login input[type="text"],
+#form-login input[type="password"] {
+    width: 100%;
+    padding: 8px;
+    font: inherit;
+    border: 1px solid #888;
+    border-radius: 6px;
+}
+
+#form-login .ingat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.petunjuk {
+    font-size: 0.85rem;
+    color: #444;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 24px;
+}
+
+aside {
+    background-color: #f2f2f2;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+daftar-artikel,
+.daftar-artikel {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.daftar-artikel article {
+    border: 1px solid var(--kartu-garis);
+    border-radius: var(--kartu-radius);
+    padding: 16px;
+    background-color: var(--kartu-latar);
+    color: var(--kartu-teks);
+}
+
+button {
+    cursor: pointer;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #888;
+    border-radius: 6px;
+    background: #f2f2f2;
+    font: inherit;
+}
+
+kartu-artikel::part(tombol-like) {
+    background-color: #564186;
+    color: #fff;
+    border-color: #564186;
+    font-weight: bold;
+}
+
+kartu-artikel::part(tombol-like):hover {
+    background-color: #43316b;
+}
+
+kartu-artikel::part(tombol-hapus) {
+    border-color: #c62828;
+    color: #c62828;
+    background-color: transparent;
+}
+
+#form-artikel input,
+#form-artikel textarea,
+#form-komentar textarea,
+#form-portofolio input,
+#form-portofolio textarea {
+    width: 100%;
+    padding: 8px;
+    font: inherit;
+    margin-bottom: 6px;
+}
+
+.error {
+    color: #c62828;
+    min-height: 1.6em;
+}
+
+#daftar-komentar {
+    margin-top: 15px;
+}
+
+#btn-atas {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background-color: #564186;
+    color: white;
+}
+
+.tersembunyi {
+    display: none;
+}
+
+.spinner-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 0;
+    color: #555;
+    font-style: italic;
+}
+
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid #ccc;
+    border-top-color: #564186;
+    border-radius: 50%;
+    animation: putar 0.8s linear infinite;
+}
+
+@keyframes putar {
+    to { transform: rotate(360deg); }
+}
+
+button.loading,
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+button:not(:disabled):hover {
+    background: #e0e0e0;
+}
+
+body.dark-mode {
+    background-color: #1a1a1a;
+    color: #f2f2f2;
+    --kartu-garis: #555;
+    --kartu-latar: #222;
+    --kartu-hover: #2c2c3a;
+    --kartu-teks: #f2f2f2;
+    --tombol-latar: #333;
+    --tombol-garis: #666;
+    --tombol-teks: #f2f2f2;
+    --komentar-latar: #222;
+    --komentar-aksen: #b39ddb;
+}
+
+body.dark-mode .daftar-artikel article,
+body.dark-mode .kotak-login,
+body.dark-mode article,
+body.dark-mode aside,
+body.dark-mode td,
+body.dark-mode th {
+    background-color: #222;
+    color: #f2f2f2;
+    border-color: #555;
+}
+
+body.dark-mode button,
+body.dark-mode .btn-link {
+    background: #333;
+    color: #f2f2f2;
+    border-color: #666;
+}
+
+body.dark-mode #form-login input[type="text"],
+body.dark-mode #form-login input[type="password"] {
+    background: #333;
+    color: #f2f2f2;
+    border-color: #666;
+}
+
+body.dark-mode .petunjuk {
+    color: #ccc;
+}
+
+body.dark-mode kartu-artikel::part(tombol-like) {
+    background-color: #7e57c2;
+    border-color: #7e57c2;
+    color: #fff;
+}
+
+body.dark-mode kartu-artikel::part(tombol-hapus) {
+    border-color: #ff8a80;
+    color: #ff8a80;
+    background-color: transparent;
+}
+
+body.dark-mode #btn-atas {
+    background-color: #564186;
+}
+
+body.dark-mode .error {
+    color: #ff8a80;
+}
+
+@media (min-width: 768px) {
+    main {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+    main > section { flex: 3; }
+    main > aside { flex: 1; }
+    daftar-artikel, .daftar-artikel { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 992px) {
+    daftar-artikel, .daftar-artikel { grid-template-columns: repeat(3, 1fr); }
+}
+
+.daftar-artikel article button {
+    margin-top: 8px;
+    margin-right: 6px;
+}
+
+kartu-artikel,
+kartu-komentar {
+    display: block;
+}
+
+tombol-tema {
+    display: inline-block;
+}
